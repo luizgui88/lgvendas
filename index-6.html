@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>LGVENDAS | Promoção eFootball</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#000;
+color:#fff
+}
+
+header{
+background:#b30000;
+padding:20px;
+text-align:center
+}
+
+header h1{
+margin:0;
+font-size:2.2rem
+}
+
+header p{
+margin:5px 0 0;
+color:#ffd6d6;
+font-weight:bold
+}
+
+.hero{
+padding:60px 15px;
+text-align:center;
+background:linear-gradient(180deg,#000,#1a0000)
+}
+
+.hero h2{
+font-size:2rem;
+color:#ff0000
+}
+
+.hero p{
+font-size:1.1rem;
+margin:15px 0
+}
+
+.timer{
+font-size:1.3rem;
+font-weight:bold;
+color:#ff4d4d;
+margin:20px 0
+}
+
+.btn{
+display:block;
+width:90%;
+max-width:350px;
+margin:15px auto;
+background:#ff0000;
+color:#fff;
+padding:18px;
+border-radius:40px;
+text-decoration:none;
+font-weight:bold;
+font-size:1.2rem;
+box-shadow:0 0 25px rgba(255,0,0,.9)
+}
+
+.cards{
+padding:30px 15px
+}
+
+.card{
+background:#0a0a0a;
+border-radius:15px;
+padding:25px;
+margin-bottom:25px;
+box-shadow:0 0 30px rgba(255,0,0,.4);
+text-align:center
+}
+
+.price{
+font-size:1.8rem;
+margin:15px 0;
+color:#fff
+}
+
+.badge{
+background:#ff0000;
+padding:6px 15px;
+border-radius:20px;
+font-size:.85rem;
+display:inline-block;
+margin-bottom:10px
+}
+
+/* Selos */
+.seals{
+display:flex;
+justify-content:space-around;
+padding:20px 10px
+}
+
+.seal{
+background:#111;
+border-radius:12px;
+padding:15px;
+font-size:.9rem;
+color:#ff4d4d;
+box-shadow:0 0 15px rgba(255,0,0,.3)
+}
+
+/* WhatsApp */
+.whatsapp{
+position:fixed;
+bottom:15px;
+right:15px;
+background:#25d366;
+width:70px;
+height:70px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+color:#fff;
+text-decoration:none;
+box-shadow:0 0 30px rgba(37,211,102,1);
+animation:pulse 1.2s infinite;
+z-index:50
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.15)}
+100%{transform:scale(1)}
+}
+
+/* Popup */
+.popup{
+position:fixed;
+bottom:100px;
+left:50%;
+transform:translateX(-50%);
+background:#111;
+padding:15px 20px;
+border-radius:15px;
+box-shadow:0 0 25px rgba(255,0,0,.6);
+display:none;
+z-index:40;
+font-size:.95rem
+}
+
+footer{
+background:#000;
+padding:20px;
+text-align:center;
+color:#aaa;
+font-size:.85rem
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>LGVENDAS</h1>
+<p>🔥 PROMOÇÃO RELÂMPAGO ATIVA 🔥</p>
+</header>
+
+<section class="hero">
+<h2>COMPRE AGORA OU PERCA</h2>
+<p>Contas eFootball prontas • Entrega imediata • Suporte via WhatsApp</p>
+<div class="timer" id="timer">--:--:--</div>
+<a href="https://wa.me/5511932319004" class="btn">QUERO MINHA CONTA AGORA</a>
+</section>
+
+<div class="seals">
+<div class="seal">🔒 Compra Segura</div>
+<div class="seal">⚡ Entrega Imediata</div>
+<div class="seal">💬 Suporte WhatsApp</div>
+</div>
+
+<section class="cards">
+<div class="card">
+<div class="badge">MAIS VENDIDA</div>
+<h3>Conta Iniciante</h3>
+<p>Ideal pra subir rápido</p>
+<div class="price">R$ 39,90</div>
+<a href="https://wa.me/5511932319004" class="btn">COMPRAR AGORA</a>
+</div>
+
+<div class="card">
+<div class="badge">TOP 🔥</div>
+<h3>Conta Avançada</h3>
+<p>Lendas + moedas</p>
+<div class="price">R$ 169,90</div>
+<a href="https://wa.me/5511932319004" class="btn">GARANTIR CONTA</a>
+</div>
+</section>
+
+<footer>
+© 2026 LGVENDAS • Promoção por tempo limitado
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5511932319004">💬</a>
+
+<div class="popup" id="popup">🔥 João acabou de comprar uma conta!</div>
+
+<script>
+// CONTADOR
+let tempo = 6*60*60
+setInterval(()=>{
+let h=Math.floor(tempo/3600)
+let m=Math.floor((tempo%3600)/60)
+let s=tempo%60
+document.getElementById('timer').innerText =
+`Promoção acaba em ${h}h ${m}m ${s}s`
+tempo--
+if(tempo<0) tempo=6*60*60
+},1000)
+
+// POPUP
+const nomes=["João","Lucas","Marcos","Pedro","Rafael","André"]
+setInterval(()=>{
+let nome=nomes[Math.floor(Math.random()*nomes.length)]
+let pop=document.getElementById('popup')
+pop.innerText=`🔥 ${nome} acabou de comprar uma conta!`
+pop.style.display='block'
+setTimeout(()=>pop.style.display='none',3000)
+},7000)
+</script>
+
+</body>
+</html>
